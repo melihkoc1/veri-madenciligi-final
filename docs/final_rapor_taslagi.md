@@ -13,9 +13,11 @@
   - Ali Zeynel SÖNMEZ (23040301053)
   - Ahmet Baran VARDAR (23040301112)
 
+> **Bölüm numaraları:** §1, §4.1–§4.3, §6, §7, §8 ve §10 Proje Önerisi'ndeki "→ Rapor §" eşlemesinden alınmıştır. `[şablonla doğrula]` işaretli bölümlerin numarası ve başlığı Word rapor şablonuna göre kesinleştirilmelidir.
+
 ---
 
-## 1. Problem Tanımı ve Araştırma Sorusu *(Proje Önerisi §1)*
+## 1. Problem Tanımı ve Araştırma Sorusu *(Öneri 1)*
 - **Araştırma sorusu:** Bir trafik sıkışıklığı başladığı anda, yalnızca o anda bilinen zaman, konum ve hava durumu bilgileriyle bu sıkışıklığın ağır (`Severity >= 2`) olup olmayacağını tahmin edebilir miyiz?
 - **Pratik değer:** Trafik yönetim merkezlerinin ve navigasyon servislerinin ağır sıkışıklık riski taşıyan olaylara erken müdahale etmesi, saha ekiplerini ve alternatif rota önerilerini önceliklendirmesi.
 - **Kapsam:** ABD genelindeki kayıtlardan California (`CA`) eyaleti seçilmiştir (345.985 kayıt, %26,3 ağır sınıf oranı).
@@ -23,13 +25,19 @@
 
 ---
 
-## 2. Veri Seti Tanıtımı ve Veri Sözlüğü *(Ölçütler Madde 1; Öneri §4.1, §4.2, §4.3)*
+## 2–3. `[şablonla doğrula]`
+*(Öneride bu bölümlere eşlenen içerik yok; başlıklar Word şablonundan alınmalı.)*
+
+---
+
+## 4. Veri Seti *(Ölçütler Madde 1–2; Öneri 2–3)*
+
+### 4.1 Kaynak ve Veri Toplama
 - **Kaynak ve Lisans:** S. Moosavi, *US Traffic Congestions (2016–2022)* [1], KDD 2019 toplama yöntemi [2], lisans **CC BY-NC-SA 4.0** (ticari olmayan akademik kullanıma açık, kişisel veri içermez).
 - **Veri toplama:** Şubat 2016 – Eylül 2022 arası ABD/eyalet ulaştırma bakanlıkları, kolluk kuvvetleri, trafik kameraları ve yol sensörleri API'leri; veri sahibinin yayımladığı **2 milyon** kayıtlık resmî örnek sürümden California (`CA`) filtrelenmiş ve başlangıç zamanı okunamayan 270 satır çıkarılarak **345.985** kayıt elde edilmiştir (276.788 eğitim / 69.197 test). Tüm üyeler aynı veriyi ve aynı ayrımı kullanır.
 - **Bir satırın temsili:** Tekil bir trafik sıkışıklığı olayını, başlangıç zamanını/konumunu, en yakın havalimanı hava gözlemini ve olay ciddiyetini (`Severity`) temsil eder.
-- **Hedef değişken dağılımı:** `Severity` 0–4 arası sıralıdır (California: `0: 83.387`, `1: 171.533`, `2: 79.840`, `3: 11.225`, `4: 0`); `Severity >= 2` ikili "ağır" sınıf (**%26,32**), `Severity < 2` "ağır değil" (**%73,68**).
 
-### Veri Sözlüğü Tablosu *(Madde 1 gereği her değişken için tam tablo)*
+### 4.2 Öznitelik Türleri ve Veri Sözlüğü
 | Değişken | Açıklama | Tür | Birim / Kategoriler | Eksik (%) | Rol |
 |---|---|---|---|---|---|
 | `Severity` | Sıkışıklık ciddiyet seviyesi (`>=2` → ağır) | Sıralı → İkili | 0–4 → {0, 1} | 0% | **Hedef (`severe`)** |
@@ -51,9 +59,10 @@
 | `ID`, `Street`, `ZipCode`, `WeatherStation_AirportCode`, `WeatherTimeStamp` | Kimlik veya aşırı yüksek kardinalite | Kimlik/Yüksek Kard. | — | — | **Dışarıda** |
 | `Country`, `State`, `LocalTimeZone`, `WindChill(F)`, `Weather_Event` | CA sonrası tek değerli / aşırı eksik / ikiliye dönüştürüldü | Tek değerli/Eksik | — | — | **Dışarıda** |
 
----
+### 4.3 Hedef Değişken ve Dağılımı
+- **Hedef değişken dağılımı:** `Severity` 0–4 arası sıralıdır (California: `0: 83.387`, `1: 171.533`, `2: 79.840`, `3: 11.225`, `4: 0`); `Severity >= 2` ikili "ağır" sınıf (**%26,32**), `Severity < 2` "ağır değil" (**%73,68**).
 
-## 3. Keşifsel Veri Analizi (EDA) ve Görselleştirme *(Ölçütler Madde 2)*
+### 4.4 Keşifsel Veri Analizi (EDA) `[şablonla doğrula]`
 *(Not: `MelihErdemKocoglu_..._1.ipynb` ve Ali Zeynel'in EDA defterindeki grafikler buraya eklenir; her grafik için başlık, etiketli eksenler/birimler ve **"grafiğin ne gösterdiği + hangi kararı desteklediği"** cümlesi yazılır.)*
 - Eyalet dağılımı ve California seçimi (`01_eyalet_severity.png`)
 - `Severity` dağılımı, yıllara göre değişim (`01_agir_orani.png`)
@@ -62,7 +71,7 @@
 
 ---
 
-## 4. Öznitelik Mühendisliği ve Öznitelik Seçimi *(Ölçütler Madde 3)*
+## 5. Veri Hazırlığı ve Öznitelik Seçimi *(Ölçütler Madde 3)* `[şablonla doğrula]`
 - **Ortak prosedür (`src/common.py`):** Döngüsel zaman dönüşümleri, `road_type`, `is_weekend`, `is_rush_hour`, `has_weather_event`, fiziksel aralık temizliği, Pipeline içi medyan imputasyon (`add_indicator=True`), `"Unknown"` ile kategorik doldurma ve `OneHotEncoder(max_categories=16)`.
 - **Bireysel Öznitelik Seçim Yolları:**
   - **Melih Erdem KOÇOĞLU:** Tüm öznitelikler (ortak referans) / [ekleyeceği seçim tekniği]
@@ -71,13 +80,38 @@
 
 ---
 
-## 5. Modelleme Yöntemleri ve Değerlendirme Protokolü *(Ölçütler Madde 4, 5, 6; Öneri §6–§8)*
-- **Ortak bölme:** %80 eğitim (276.788) / %20 test (69.197), tabakalı, `RANDOM_STATE=42`. Test kümesi yalnızca en sonda **bir kez** kullanılmıştır.
+## 6. Yöntemler *(Ölçütler Madde 5; Öneri 4)*
+- **Kukla model:** `DummyClassifier(most_frequent)`; her modelin geçmesi gereken alt sınır.
+- **k-NN (Melih Erdem KOÇOĞLU):** benzer zaman, konum ve hava koşullarındaki olayların benzer ciddiyette olduğunu varsayar.
+- **Karar ağacı (Ahmet Baran VARDAR):** doğrusal olmayan ilişkileri ve etkileşimleri yakalar, okunabilir kurallar üretir.
+- **Lojistik regresyon:** yorumlanabilir doğrusal karşılaştırma modeli.
+- **Rastgele orman ve HistGradientBoosting (Ahmet Baran VARDAR):** topluluk modelleri; sırasıyla çok sayıda ağacın ortalamasını alır ve ağaçları ardışık olarak hatayı azaltacak biçimde ekler.
+
+---
+
+## 7. Uygulama ve Hiperparametre Ayarı *(Ölçütler Madde 4–5; Öneri 4)*
+*(Ahmet Baran VARDAR'ın modelleri)*
+- Ön işleme, RFE ve sınıflandırıcı tek bir scikit-learn `Pipeline` içindedir. Arama ölçütü ÇD PR-AUC'dir.
+- **Karar ağacı:** `max_depth` {6, 10, 14}, `min_samples_leaf` {50, 150, 300}, `class_weight` {balanced, None}; rastgele arama, 4 deneme.
+- **Lojistik regresyon:** `C` {0.1, 1, 5}; ızgara arama.
+- **Rastgele orman:** 80 ağaç, `max_depth` {12, 18}, `min_samples_leaf` {50, 150}; rastgele arama, 3 deneme.
+- **HistGradientBoosting:** 100 iterasyon, `max_depth` {6, 10}, `learning_rate` {0.05, 0.1}, `min_samples_leaf` {50, 150}; rastgele arama, 4 deneme.
+- Seçilen hiperparametreler: `results/ahmet_modeller_ozet.csv`.
+
+---
+
+## 8. Değerlendirme Protokolü *(Ölçütler Madde 4; Öneri 5)*
+- **Ortak bölme:** %80 eğitim (276.788) / %20 test (69.197), tabakalı, `RANDOM_STATE=42`. Model ve hiperparametre seçimi yalnızca eğitim kümesindeki ÇD ile yapılmış, test skorları seçimde kullanılmamıştır.
+- **Test kümesinin kullanımı:** Ahmet Baran VARDAR'ın modelleri önce tam veriden alınan 300.000 satırlık ayrı bir örneklemin test bölmesinde (60.000 satır) değerlendirilmiş, ardından ekip ile aynı veriye geçilerek ortak test kümesinde yeniden değerlendirilmiştir. Raporda yalnızca ortak test kümesinin sonuçları verilir.
 - **Ortak CV:** 5-katlı tabakalı ÇD (`StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`). Sınıf dengesizliği `class_weight="balanced"` (veya `balanced_subsample`) ile katmanların içinde ele alınmıştır.
 - **Ölçütlerin gerekçesi:** PR-AUC (azınlık sınıfı %26,3 için ROC-AUC'den daha ayırt edici birincil ölçüt), Ağır Sınıf Recall (ağır sıkışıklığı kaçırmanın maliyeti yüksek), Macro-F1 (iki sınıftaki dengeli başarı).
 - **Karar eşiği:** Eğitim katman dışı (OOF) olasılıkları üzerinde ağır sınıf F1'ini en yüksek yapan değer olarak seçilmiştir (k-NN ve diğer modellerde aynı kural).
 
-### Zorunlu Ekip Karşılaştırma Tablosu *(Ölçütler Madde 7 — `results/ortak_ekip_tablosu.csv`)*
+---
+
+## 9. Sonuçlar ve Yorumlama *(Ölçütler Madde 6–7)* `[şablonla doğrula]`
+
+### Zorunlu Ekip Karşılaştırma Tablosu *(`results/ortak_ekip_tablosu.csv`)*
 | Üye | Öznitelik Seçim Yolu | Kategori | Model | ÇD PR-AUC (Ort ± SS) | ÇD Ağır Recall (Ort ± SS) | ÇD Macro-F1 (Ort ± SS) | Test PR-AUC | Test Ağır Recall | Test Macro-F1 | Eğitim Süresi (sn) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | HistGradientBoostingClassifier | 0.540 ± 0.004 | 0.751 ± 0.011 | 0.673 ± 0.003 | 0.5413 | 0.7589 | 0.6736 | 2.42 |
@@ -96,9 +130,7 @@
 
 - **Genel olarak en iyi kombinasyon ve nedeni:** ÇD PR-AUC'ye göre en iyi kombinasyon, tüm özniteliklerle **HistGradientBoostingClassifier**'dır (ÇD `PR-AUC = 0.540 ± 0.004`, Test `PR-AUC = 0.5413`, `Recall = 0.7589`, `Macro-F1 = 0.6736`). RFE-25 sürümü pratikte eşdeğerdir (ÇD `0.539 ± 0.005`). `LogisticRegression`'ın (Test `PR-AUC = 0.4303`) belirgin biçimde geride kalması, zaman, konum ve yol türünün hedefle ilişkisinin doğrusal olmadığına işaret eder.
 
----
-
-## 6. Yorumlama, Hata Analizi ve Sınırlılıklar *(Ölçütler Madde 7; Öneri §10)*
+### Yorumlama ve Hata Analizi
 - **En iyi modelin öznitelik önemleri:** `03_ahmet_en_iyi_model_hata_ve_onem.png` (permütasyon önemi ve karar ağacı kuralları).
 - **Tipik hatalar ve alt grup analizi:**
   - **İlçe grubu:** `Los Angeles` kayıtlarında `PR-AUC = 0.552`, `Recall = 0.801`, `Macro-F1 = 0.690`; diğer ilçelerde `PR-AUC = 0.534`, `Recall = 0.733`, `Macro-F1 = 0.662` elde edilmiştir.
@@ -108,15 +140,18 @@
   - Varsayılan `0.50` karar eşiğinin kullanılması (`k-NN`'de `Recall = 0.084`, `Macro-F1 = 0.499`), sınıf dengesizliği nedeniyle ağır olayların çoğunu kaçırmıştır; OOF eşik seçimi bunu çözmüştür.
   - Doğrusal `LogisticRegression` (`Test PR-AUC = 0.4303`), konumsal ve yol-türü etkileşimlerini modelleyemediği için tekil `DecisionTreeClassifier`'ın (`0.5061`) dahi gerisinde kalmıştır.
   - `RandomForestClassifier` tüm 77 one-hot öznitelikle (`Test PR-AUC = 0.5031`) seyrek/düşük bilgi taşıyan sütunlardan etkilenmiş; `RFE-25` ile boyut indirgendiğinde `0.5251`'e yükselmiştir.
-- **Sınırlılıklar:**
-  1. Hava durumu ölçümleri en yakın havalimanı istasyonundan gelmektedir (mikro-iklim farkları).
-  2. Kentsel yollar ve Los Angeles bölgesi veri setinde daha yoğun temsil edilmektedir.
-  3. Yıllar arasında ağır sıkışıklık oranında kayma (2016 vs 2020) mevcuttur; sonuçlar yalnızca California bağlamında yorumlanmalıdır.
-  4. `Severity` etiketi veri sağlayıcısının tanımına bağlıdır.
 
 ---
 
-## 7. Ekip Üyelerinin Katkı Beyanları *(Ölçütler Madde 7)*
+## 10. Sınırlılıklar *(Ölçütler Madde 7; Öneri 6)*
+1. Hava durumu ölçümleri en yakın havalimanı istasyonundan gelmektedir (mikro-iklim farkları).
+2. Kentsel yollar ve Los Angeles bölgesi veri setinde daha yoğun temsil edilmektedir.
+3. Yıllar arasında ağır sıkışıklık oranında kayma (2016 vs 2020) mevcuttur; sonuçlar yalnızca California bağlamında yorumlanmalıdır.
+4. `Severity` etiketi veri sağlayıcısının tanımına bağlıdır.
+
+---
+
+## Ekip Üyelerinin Katkı Beyanları *(Ölçütler Madde 7)*
 - **Melih Erdem KOÇOĞLU (23040301064):** Ortak veri hazırlığı, sızıntı analizi ve `src/common.py` boru hattı; k-NN ve bireysel modelleme defterleri.
 - **Ali Zeynel SÖNMEZ (23040301053):** Keşifsel veri analizi (EDA), lojistik regresyon ve bireysel modelleme/öznitelik seçimi defteri.
 - **Ahmet Baran VARDAR (23040301112):** Ortak değerlendirme protokolü genişletmesi (`src/eval_protocol.py`), RFE sarmalayıcı öznitelik seçimi, karar ağacı + temel/topluluk modelleri (`RandomForest`, `HistGradientBoosting`), alt grup/hata analizi, ortak ekip değerlendirme defteri ve final raporunun derlenmesi.
