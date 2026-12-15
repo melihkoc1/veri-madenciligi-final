@@ -1,5 +1,6 @@
 # Veri dosyaları depoya konmaz (README'deki indirme adımlarına bakın)
 data/
+us_congestion_*.csv
 *.zip
 *.parquet
 
