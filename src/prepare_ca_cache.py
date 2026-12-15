@@ -2,7 +2,11 @@
 12 GB boyutundaki tam US Traffic Congestions (2016–2022) CSV dosyasını
 bellek dostu parçalarla (chunked) okuyup California (CA) kayıtlarını filtreler,
 common.clean() ile temizler ve tabakalı örnekleme ile 300.000 satır olarak
-data/ca_clean.parquet dosyasına kaydeder.
+data/ca_full_300k.parquet dosyasına kaydeder.
+
+İSTEĞE BAĞLIDIR: ekip sonuçları 2 milyonluk resmî örnek sürümle (README) üretilir.
+Çıktı, common.load_data()'nın okuduğu data/ca_clean.parquet dosyasına bilerek yazılmaz;
+aksi halde ortak eğitim/test ayrımı sessizce değişir.
 """
 
 from __future__ import annotations
@@ -18,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import common as C
+
+OUT_PARQUET = C.DATA_DIR / "ca_full_300k.parquet"
 
 
 def find_full_csv() -> Path:
@@ -78,8 +84,8 @@ def main(target_rows: int = 300_000, chunksize: int = 500_000) -> None:
     print(df_sample["Severity"].value_counts().sort_index())
     print(f"Örneklem ağır sınıf oranı: {df_sample[C.TARGET].mean():.4%}")
 
-    df_sample.to_parquet(C.CLEAN_PARQUET, index=False)
-    print(f"\nKaydedildi -> {C.CLEAN_PARQUET} (Toplam süre: {time.perf_counter() - t0:.1f}s)")
+    df_sample.to_parquet(OUT_PARQUET, index=False)
+    print(f"\nKaydedildi -> {OUT_PARQUET} (Toplam süre: {time.perf_counter() - t0:.1f}s)")
 
 
 if __name__ == "__main__":

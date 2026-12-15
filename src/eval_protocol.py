@@ -18,53 +18,26 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
-from sklearn.metrics import (
-    average_precision_score,
-    f1_score,
-    precision_score,
-    recall_score,
-    roc_auc_score,
-)
+from sklearn.metrics import precision_recall_curve
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, cross_val_predict
 
 import common as C
 
 
-def select_oof_threshold(
-    y_true: np.ndarray,
-    y_prob: np.ndarray,
-    min_recall: float = 0.0,
-) -> float:
-    """Eğitim OOF olasılıklarından macro-F1'i en yüksek yapan karar eşiğini seçer.
+def select_oof_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> float:
+    """Eğitim OOF olasılıklarından ağır sınıf (1) F1'ini en yüksek yapan eşiği seçer.
 
-    Eşitlik durumunda ağır sınıf (1) recall değerini artıran eşiği tercih eder.
+    k-NN notebook'undaki kuralın aynısıdır; böylece tüm üyelerin recall ve macro-F1
+    değerleri aynı eşik ölçütüyle karşılaştırılır.
     Kukla modeller gibi tek olasılık üreten modellerde 0.5 döndürür.
     """
-    y_true_arr = np.asarray(y_true)
     y_prob_arr = np.asarray(y_prob)
-
     if np.unique(y_prob_arr).size <= 1:
         return 0.5
 
-    thresholds = np.linspace(0.05, 0.95, 91)
-    best_thr = 0.5
-    best_f1 = -1.0
-    best_rec = -1.0
-
-    for thr in thresholds:
-        y_pred = (y_prob_arr >= thr).astype(int)
-        rec = recall_score(y_true_arr, y_pred, pos_label=1, zero_division=0)
-        if rec < min_recall:
-            continue
-        mf1 = f1_score(y_true_arr, y_pred, average="macro", zero_division=0)
-        if (mf1 > best_f1) or (np.isclose(mf1, best_f1) and rec > best_rec):
-            best_f1 = mf1
-            best_rec = rec
-            best_thr = float(thr)
-
-    if best_f1 < 0:
-        return select_oof_threshold(y_true_arr, y_prob_arr, min_recall=0.0)
-    return best_thr
+    prec, rec, thr = precision_recall_curve(np.asarray(y_true), y_prob_arr)
+    f1 = 2 * prec[:-1] * rec[:-1] / np.clip(prec[:-1] + rec[:-1], 1e-12, None)
+    return float(thr[np.argmax(f1)])
 
 
 def _positive_proba(estimator, X) -> np.ndarray:
@@ -109,7 +82,6 @@ def evaluate_model_with_protocol(
     use_randomized: bool = False,
     n_iter: int = 8,
     n_jobs: int = -1,
-    min_recall_for_threshold: float = 0.0,
 ) -> Dict[str, Any]:
     """Modeli common.py protokolü ve Madde 3–6 gereklilikleriyle uçtan uca değerlendirir.
 
@@ -174,7 +146,6 @@ def evaluate_model_with_protocol(
         fold_thr = select_oof_threshold(
             y_train_arr[tr_pos],
             oof_probs[tr_pos],
-            min_recall=min_recall_for_threshold,
         )
         fold_rows.append(C.scores(y_train_arr[val_pos], oof_probs[val_pos], threshold=fold_thr))
 
@@ -190,7 +161,6 @@ def evaluate_model_with_protocol(
     oof_threshold = select_oof_threshold(
         y_train_arr,
         oof_probs,
-        min_recall=min_recall_for_threshold,
     )
 
     # Aşırı öğrenme kontrolü için eğitim skoru
@@ -210,7 +180,7 @@ def evaluate_model_with_protocol(
         "kategori": model_category,
         "model": model_name,
         "en_iyi_parametreler": str(best_params) if best_params else "Varsayılan",
-        "oof_esik": round(oof_threshold, 3),
+        "oof_esik": float(oof_threshold),
         "cv_pr_auc_ort": float(fold_df["PR-AUC"].mean()),
         "cv_pr_auc_ss": float(fold_df["PR-AUC"].std(ddof=1)),
         "cv_roc_auc_ort": float(fold_df["ROC-AUC"].mean()),

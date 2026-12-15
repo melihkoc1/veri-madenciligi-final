@@ -25,24 +25,24 @@
 
 ## 2. Veri Seti Tanıtımı ve Veri Sözlüğü *(Ölçütler Madde 1; Öneri §4.1, §4.2, §4.3)*
 - **Kaynak ve Lisans:** S. Moosavi, *US Traffic Congestions (2016–2022)* [1], KDD 2019 toplama yöntemi [2], lisans **CC BY-NC-SA 4.0** (ticari olmayan akademik kullanıma açık, kişisel veri içermez).
-- **Veri toplama:** Şubat 2016 – Eylül 2022 arası ABD/eyalet ulaştırma bakanlıkları, kolluk kuvvetleri, trafik kameraları ve yol sensörleri API'leri; tam veri setindeki **33.304.199** kayıttan California (`CA`) eyaleti filtrelenmiş (**5.757.431** kayıt) ve Proje Önerisi doğrultusunda `Severity` dağılımını koruyan tabakalı örnekleme ile **300.000** satıra indirilmiştir (240.000 eğitim / 60.000 test). *(Not: Melih Erdem KOÇOĞLU'nun ilk `k-NN` denemeleri veri sahibinin 2 milyonluk resmî örnek sürümündeki 345.985 CA kaydı üzerinde yürütülmüştür; her iki örneklemde de ağır sınıf oranı %26,34 düzeyindedir.)*
+- **Veri toplama:** Şubat 2016 – Eylül 2022 arası ABD/eyalet ulaştırma bakanlıkları, kolluk kuvvetleri, trafik kameraları ve yol sensörleri API'leri; veri sahibinin yayımladığı **2 milyon** kayıtlık resmî örnek sürümden California (`CA`) filtrelenmiş ve başlangıç zamanı okunamayan 270 satır çıkarılarak **345.985** kayıt elde edilmiştir (276.788 eğitim / 69.197 test). Tüm üyeler aynı veriyi ve aynı ayrımı kullanır.
 - **Bir satırın temsili:** Tekil bir trafik sıkışıklığı olayını, başlangıç zamanını/konumunu, en yakın havalimanı hava gözlemini ve olay ciddiyetini (`Severity`) temsil eder.
-- **Hedef değişken dağılımı:** `Severity` 0–4 arası sıralıdır (`0: 72.187`, `1: 148.799`, `2: 69.155`, `3: 9.858`, `4: 1`); `Severity >= 2` ikili "ağır" sınıf (**%26,338**), `Severity < 2` "ağır değil" (**%73,662**).
+- **Hedef değişken dağılımı:** `Severity` 0–4 arası sıralıdır (California: `0: 83.387`, `1: 171.533`, `2: 79.840`, `3: 11.225`, `4: 0`); `Severity >= 2` ikili "ağır" sınıf (**%26,32**), `Severity < 2` "ağır değil" (**%73,68**).
 
 ### Veri Sözlüğü Tablosu *(Madde 1 gereği her değişken için tam tablo)*
 | Değişken | Açıklama | Tür | Birim / Kategoriler | Eksik (%) | Rol |
 |---|---|---|---|---|---|
-| `Severity` | Sıkışıklık ciddiyet seviyesi (`>=2` → ağır) | Sıralı → İkili | 0–4 → {0, 1} | *EDA'dan doldur* | **Hedef (`severe`)** |
-| `Start_Lat`, `Start_Lng` | Sıkışıklık başlangıç enlem ve boylamı | Sayısal | Derece | *EDA'dan* | Öznitelik |
-| `Temperature(F)` | Hava sıcaklığı | Sayısal | °F | *EDA'dan* | Öznitelik |
-| `Humidity(%)` | Bağıl nem | Sayısal | % (0–100) | *EDA'dan* | Öznitelik |
-| `Pressure(in)` | Atmosferik basınç | Sayısal | inHg | *EDA'dan* | Öznitelik |
-| `Visibility(mi)` | Görüş mesafesi | Sayısal | Mil | *EDA'dan* | Öznitelik |
-| `WindSpeed(mph)` | Rüzgar hızı | Sayısal | mil/saat | *EDA'dan* | Öznitelik |
-| `Precipitation(in)` | Yağış miktarı | Sayısal | İnç | *EDA'dan* | Öznitelik |
-| `County` | İlçe adı (sıkışıklığın konumu) | Kategorik | CA ilçeleri (Top-16 + infrequent) | *EDA'dan* | Öznitelik |
-| `WindDir` | Rüzgar yönü (birleştirilmiş) | Kategorik | N, S, E, W, CALM, VAR vb. | *EDA'dan* | Öznitelik |
-| `Weather_Conditions` | Hava durumu açıklaması | Kategorik | Fair, Cloudy, Light Rain vb. | *EDA'dan* | Öznitelik |
+| `Severity` | Sıkışıklık ciddiyet seviyesi (`>=2` → ağır) | Sıralı → İkili | 0–4 → {0, 1} | 0% | **Hedef (`severe`)** |
+| `Start_Lat`, `Start_Lng` | Sıkışıklık başlangıç enlem ve boylamı | Sayısal | Derece | 0% | Öznitelik |
+| `Temperature(F)` | Hava sıcaklığı | Sayısal | °F | 2,13% | Öznitelik |
+| `Humidity(%)` | Bağıl nem | Sayısal | % (0–100) | 2,23% | Öznitelik |
+| `Pressure(in)` | Atmosferik basınç | Sayısal | inHg | 2,66% | Öznitelik |
+| `Visibility(mi)` | Görüş mesafesi | Sayısal | Mil | 1,94% | Öznitelik |
+| `WindSpeed(mph)` | Rüzgar hızı | Sayısal | mil/saat | 12,31% | Öznitelik |
+| `Precipitation(in)` | Yağış miktarı | Sayısal | İnç | 48,61% | Öznitelik |
+| `County` | İlçe adı (sıkışıklığın konumu) | Kategorik | CA ilçeleri (Top-16 + infrequent) | 0% | Öznitelik |
+| `WindDir` | Rüzgar yönü (birleştirilmiş) | Kategorik | N, S, E, W, CALM, VAR vb. | 2,16% | Öznitelik |
+| `Weather_Conditions` | Hava durumu açıklaması | Kategorik | Fair, Cloudy, Light Rain vb. | 1,82% | Öznitelik |
 | `road_type` *(türetilmiş)* | `Street` sütunundan yol sınıfı | Kategorik | Interstate, StateHwy, USHwy, OtherHwy, Local | 0% | Öznitelik |
 | `hour_sin/cos`, `dow_sin/cos`, `month_sin/cos`, `year` | `StartTime` (US/Pacific) döngüsel zaman | Sayısal | [-1, 1], yıl | 0% | Öznitelik |
 | `is_weekend`, `is_rush_hour`, `has_weather_event` | Hafta sonu, yoğun saat, hava olayı varlığı | İkili | {0, 1} | 0% | Öznitelik |
@@ -75,39 +75,39 @@
 - **Ortak bölme:** %80 eğitim (276.788) / %20 test (69.197), tabakalı, `RANDOM_STATE=42`. Test kümesi yalnızca en sonda **bir kez** kullanılmıştır.
 - **Ortak CV:** 5-katlı tabakalı ÇD (`StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`). Sınıf dengesizliği `class_weight="balanced"` (veya `balanced_subsample`) ile katmanların içinde ele alınmıştır.
 - **Ölçütlerin gerekçesi:** PR-AUC (azınlık sınıfı %26,3 için ROC-AUC'den daha ayırt edici birincil ölçüt), Ağır Sınıf Recall (ağır sıkışıklığı kaçırmanın maliyeti yüksek), Macro-F1 (iki sınıftaki dengeli başarı).
-- **Karar eşiği:** Eğitim katman dışı (OOF) olasılıkları üzerinden seçilmiştir.
+- **Karar eşiği:** Eğitim katman dışı (OOF) olasılıkları üzerinde ağır sınıf F1'ini en yüksek yapan değer olarak seçilmiştir (k-NN ve diğer modellerde aynı kural).
 
 ### Zorunlu Ekip Karşılaştırma Tablosu *(Ölçütler Madde 7 — `results/ortak_ekip_tablosu.csv`)*
 | Üye | Öznitelik Seçim Yolu | Kategori | Model | ÇD PR-AUC (Ort ± SS) | ÇD Ağır Recall (Ort ± SS) | ÇD Macro-F1 (Ort ± SS) | Test PR-AUC | Test Ağır Recall | Test Macro-F1 | Eğitim Süresi (sn) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Topluluk | **HistGradientBoostingClassifier** | 0.537 ± 0.005 | 0.617 ± 0.016 | 0.684 ± 0.003 | **0.5389** | 0.6429 | **0.6885** | 8.85 |
-| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | HistGradientBoostingClassifier | **0.539 ± 0.005** | 0.631 ± 0.006 | **0.685 ± 0.003** | 0.5379 | 0.6390 | 0.6877 | 2.05 |
-| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Topluluk | RandomForestClassifier | 0.518 ± 0.004 | 0.597 ± 0.012 | 0.672 ± 0.002 | 0.5140 | 0.5974 | 0.6693 | 19.04 |
-| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Temel | DecisionTreeClassifier | 0.500 ± 0.004 | 0.603 ± 0.008 | 0.666 ± 0.002 | 0.5042 | 0.6152 | 0.6677 | 8.56 |
-| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Temel | DecisionTreeClassifier | 0.499 ± 0.003 | 0.604 ± 0.006 | 0.665 ± 0.002 | 0.5034 | 0.6228 | 0.6684 | 2.77 |
-| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | RandomForestClassifier | 0.495 ± 0.005 | 0.573 ± 0.002 | 0.662 ± 0.001 | 0.4960 | 0.5748 | 0.6649 | 9.97 |
-| Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Temel | k-NN (k=201, eşik=0.25 OOF) | 0.477 ± 0.002 | **0.789 ± 0.003** | 0.612 ± 0.002 | 0.4848 | **0.7960** | 0.6147 | - |
+| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | HistGradientBoostingClassifier | 0.540 ± 0.004 | 0.751 ± 0.011 | 0.673 ± 0.003 | 0.5413 | 0.7589 | 0.6736 | 2.42 |
+| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Topluluk | HistGradientBoostingClassifier | 0.539 ± 0.005 | 0.749 ± 0.011 | 0.674 ± 0.003 | 0.54 | 0.7552 | 0.6748 | 9.01 |
+| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Topluluk | RandomForestClassifier | 0.523 ± 0.002 | 0.751 ± 0.022 | 0.657 ± 0.005 | 0.5251 | 0.7447 | 0.6645 | 19.25 |
+| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Temel | DecisionTreeClassifier | 0.506 ± 0.006 | 0.773 ± 0.013 | 0.645 ± 0.005 | 0.5061 | 0.7759 | 0.648 | 3.18 |
+| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Temel | DecisionTreeClassifier | 0.506 ± 0.006 | 0.766 ± 0.018 | 0.647 ± 0.005 | 0.507 | 0.766 | 0.6509 | 9.66 |
+| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | RandomForestClassifier | 0.499 ± 0.002 | 0.766 ± 0.005 | 0.639 ± 0.003 | 0.5031 | 0.772 | 0.6433 | 13.41 |
+| Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Temel | k-NN (k=201, eşik=0.25 OOF) | 0.477 ± 0.002 | 0.789 ± 0.003 | 0.612 ± 0.002 | 0.4848 | 0.796 | 0.6147 | - |
 | Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Temel | k-NN (k=201, eşik=0.50) | 0.477 ± 0.002 | 0.073 ± 0.003 | 0.491 ± 0.003 | 0.4848 | 0.0844 | 0.4993 | - |
-| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Temel | LogisticRegression | 0.430 ± 0.004 | 0.563 ± 0.002 | 0.617 ± 0.002 | 0.4315 | 0.5649 | 0.6175 | 1.48 |
-| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Temel | LogisticRegression | 0.428 ± 0.004 | 0.533 ± 0.021 | 0.616 ± 0.003 | 0.4297 | 0.5476 | 0.6143 | 7.90 |
-| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2634 | 0.0000 | 0.4242 | **0.67** |
-| Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2632 | 0.0000 | 0.4242 | - |
+| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Temel | LogisticRegression | 0.430 ± 0.004 | 0.843 ± 0.009 | 0.571 ± 0.004 | 0.4303 | 0.8472 | 0.5721 | 1.71 |
+| Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Temel | LogisticRegression | 0.428 ± 0.004 | 0.836 ± 0.004 | 0.574 ± 0.002 | 0.4277 | 0.8378 | 0.5748 | 8.76 |
+| Ahmet Baran VARDAR | Tüm öznitelikler (77) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2632 | 0.0 | 0.4242 | 0.85 |
+| Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2632 | 0.0 | 0.4242 | - |
 *(Ali Zeynel SÖNMEZ sonuçları `results/ali*.csv` eklendiğinde `AhmetBaranVardar_23040301112_TrafiX_FET445_2.ipynb` çalıştırılarak bu tabloya otomatik eklenecektir.)*
 
-- **Genel olarak en iyi kombinasyon ve nedeni:** Şu ana kadarki sonuçlarda en yüksek birincil ölçüt ve dengeli F1 performansı **HistGradientBoostingClassifier** ile elde edilmiştir (Test `PR-AUC = 0.5389` [RFE-25] / `0.5379` [Tüm-77], `Macro-F1 = 0.6885` / `0.6877`, eğitim süresi 2,05–8,85 sn). Doğrusal `LogisticRegression`'ın (`PR-AUC = 0.4315`) belirgin biçimde geride kalması, zaman–konum–yol türü arasındaki doğrusal olmayan etkileşimlerin (`year × Start_Lat/Start_Lng × road_type`) gradyan artırma ağaçları tarafından çok daha iyi yakalandığını göstermektedir.
+- **Genel olarak en iyi kombinasyon ve nedeni:** ÇD PR-AUC'ye göre en iyi kombinasyon, tüm özniteliklerle **HistGradientBoostingClassifier**'dır (ÇD `PR-AUC = 0.540 ± 0.004`, Test `PR-AUC = 0.5413`, `Recall = 0.7589`, `Macro-F1 = 0.6736`). RFE-25 sürümü pratikte eşdeğerdir (ÇD `0.539 ± 0.005`). `LogisticRegression`'ın (Test `PR-AUC = 0.4303`) belirgin biçimde geride kalması, zaman, konum ve yol türünün hedefle ilişkisinin doğrusal olmadığına işaret eder.
 
 ---
 
 ## 6. Yorumlama, Hata Analizi ve Sınırlılıklar *(Ölçütler Madde 7; Öneri §10)*
 - **En iyi modelin öznitelik önemleri:** `03_ahmet_en_iyi_model_hata_ve_onem.png` (permütasyon önemi ve karar ağacı kuralları).
 - **Tipik hatalar ve alt grup analizi:**
-  - **İlçe grubu:** `Los Angeles` kayıtlarında `PR-AUC = 0.551`, `Recall = 0.699`, `Macro-F1 = 0.704` iken diğer ilçelerde `PR-AUC = 0.530`, `Recall = 0.601`, `Macro-F1 = 0.676` elde edilmiştir.
-  - **Yol türü (`road_type`):** `Interstate` otoyollarında `PR-AUC = 0.588` ve `Recall = 0.805` ile yüksek yakalama sağlanırken, `Local` yollarda `PR-AUC = 0.375` ve `Recall = 0.204` düzeyinde kalmıştır (yerel yollardaki ani/kısa süreli ağır sıkışıklıklar hava/saat bilgisiyle öngörülememektedir).
-  - **Yoğun saat (`is_rush_hour`):** Yoğun saatlerde `Macro-F1 = 0.693` (`PR-AUC = 0.538`), yoğun saat dışında `0.683` (`PR-AUC = 0.538`) ölçülmüştür.
+  - **İlçe grubu:** `Los Angeles` kayıtlarında `PR-AUC = 0.552`, `Recall = 0.801`, `Macro-F1 = 0.690`; diğer ilçelerde `PR-AUC = 0.534`, `Recall = 0.733`, `Macro-F1 = 0.662` elde edilmiştir.
+  - **Yol türü (`road_type`):** `Interstate` otoyollarında `PR-AUC = 0.585` ve `Recall = 0.913` iken `Local` yollarda `PR-AUC = 0.388` ve `Recall = 0.263` düzeyinde kalmıştır; model yerel yollardaki ağır sıkışıklıkların çoğunu kaçırmaktadır.
+  - **Yoğun saat (`is_rush_hour`):** Yoğun saatlerde `Macro-F1 = 0.679` (`PR-AUC = 0.537`), yoğun saat dışında `0.669` (`PR-AUC = 0.545`) ölçülmüştür.
 - **İşe yaramayan denemeler:**
   - Varsayılan `0.50` karar eşiğinin kullanılması (`k-NN`'de `Recall = 0.084`, `Macro-F1 = 0.499`), sınıf dengesizliği nedeniyle ağır olayların çoğunu kaçırmıştır; OOF eşik seçimi bunu çözmüştür.
-  - Doğrusal `LogisticRegression` (`Test PR-AUC = 0.4315`), konumsal ve yol-türü etkileşimlerini modelleyemediği için tekil `DecisionTreeClassifier`'ın (`0.5042`) dahi gerisinde kalmıştır.
-  - `RandomForestClassifier` tüm 77 one-hot öznitelikle (`PR-AUC = 0.4960`) seyrek/düşük bilgi taşıyan sütunlardan etkilenmiş; `RFE-25` ile boyut indirgendiğinde `0.5140`'a yükselmiştir.
+  - Doğrusal `LogisticRegression` (`Test PR-AUC = 0.4303`), konumsal ve yol-türü etkileşimlerini modelleyemediği için tekil `DecisionTreeClassifier`'ın (`0.5061`) dahi gerisinde kalmıştır.
+  - `RandomForestClassifier` tüm 77 one-hot öznitelikle (`Test PR-AUC = 0.5031`) seyrek/düşük bilgi taşıyan sütunlardan etkilenmiş; `RFE-25` ile boyut indirgendiğinde `0.5251`'e yükselmiştir.
 - **Sınırlılıklar:**
   1. Hava durumu ölçümleri en yakın havalimanı istasyonundan gelmektedir (mikro-iklim farkları).
   2. Kentsel yollar ve Los Angeles bölgesi veri setinde daha yoğun temsil edilmektedir.
