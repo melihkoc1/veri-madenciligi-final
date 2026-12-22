@@ -1,0 +1,13 @@
+,AUC,grup
+Start_Lat,0.5005011987600317,olay başında bilinen
+Visibility(mi),0.5041545230571098,olay başında bilinen
+Humidity(%),0.5069971491425166,olay başında bilinen
+Temperature(F),0.5109634507368701,olay başında bilinen
+Precipitation(in),0.514344264413,olay başında bilinen
+WindSpeed(mph),0.5216732036315854,olay başında bilinen
+Süre (EndTime − StartTime),0.5224049937982596,sızıntı: çıkarıldı
+Start_Lng,0.5459782097090023,olay başında bilinen
+DelayFromTypicalTraffic(mins),0.697028115685013,sızıntı: çıkarıldı
+Distance(mi),0.7321444850127388,sızıntı: çıkarıldı
+DelayFromFreeFlowSpeed(mins),0.8044612465007027,sızıntı: çıkarıldı
+Description içindeki gecikme,0.8845909110244355,sızıntı: çıkarıldı

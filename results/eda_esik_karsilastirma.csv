@@ -1,0 +1,4 @@
+eşik,ağır kayıt,ağır oranı %,"medyan gecikme, ağır (dk)","medyan gecikme, ağır değil (dk)"
+Severity >= 1,262862,75.9,1.47,1.0
+Severity >= 2,91197,26.3,3.0,1.0
+Severity >= 3,11238,3.2,6.93,1.0

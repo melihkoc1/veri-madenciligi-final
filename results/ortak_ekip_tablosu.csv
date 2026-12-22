@@ -1,13 +1,23 @@
 Üye,Öznitelik Seçim Yolu,Kategori,Model,ÇD PR-AUC (Ort ± SS),ÇD Ağır Recall (Ort ± SS),ÇD Macro-F1 (Ort ± SS),Test PR-AUC,Test Ağır Recall,Test Macro-F1,Eğitim Süresi (sn)
 Ahmet Baran VARDAR,Tüm öznitelikler (77),Topluluk,HistGradientBoostingClassifier,0.540 ± 0.004,0.751 ± 0.011,0.673 ± 0.003,0.5413,0.7589,0.6736,2.42
 Ahmet Baran VARDAR,RFE (Sarmalayıcı) (25),Topluluk,HistGradientBoostingClassifier,0.539 ± 0.005,0.749 ± 0.011,0.674 ± 0.003,0.54,0.7552,0.6748,9.01
+Ali Zeynel SÖNMEZ,Tüm öznitelikler (77),Topluluk,ExtraTreesClassifier,0.525 ± 0.002,0.752 ± 0.009,0.659 ± 0.005,0.527,0.766,0.6618,99.42
 Ahmet Baran VARDAR,RFE (Sarmalayıcı) (25),Topluluk,RandomForestClassifier,0.523 ± 0.002,0.751 ± 0.022,0.657 ± 0.005,0.5251,0.7447,0.6645,19.25
 Ahmet Baran VARDAR,Tüm öznitelikler (77),Temel,DecisionTreeClassifier,0.506 ± 0.006,0.773 ± 0.013,0.645 ± 0.005,0.5061,0.7759,0.648,3.18
 Ahmet Baran VARDAR,RFE (Sarmalayıcı) (25),Temel,DecisionTreeClassifier,0.506 ± 0.006,0.766 ± 0.018,0.647 ± 0.005,0.507,0.766,0.6509,9.66
+Ali Zeynel SÖNMEZ,Gömülü (L1) (16),Topluluk,ExtraTreesClassifier,0.503 ± 0.003,0.758 ± 0.027,0.643 ± 0.007,0.5033,0.7898,0.64,27.24
 Ahmet Baran VARDAR,Tüm öznitelikler (77),Topluluk,RandomForestClassifier,0.499 ± 0.002,0.766 ± 0.005,0.639 ± 0.003,0.5031,0.772,0.6433,13.41
+Ali Zeynel SÖNMEZ,Tüm öznitelikler (77),Topluluk,VotingClassifier (LR + karar ağacı),0.496 ± 0.005,0.779 ± 0.004,0.634 ± 0.002,0.4991,0.78,0.6375,15.1
+Ali Zeynel SÖNMEZ,Gömülü (L1) (16),Topluluk,VotingClassifier (LR + karar ağacı),0.493 ± 0.005,0.772 ± 0.014,0.635 ± 0.003,0.4957,0.7635,0.6428,11.66
+Ali Zeynel SÖNMEZ,Etkileşim + spline (539),Temel,LogisticRegression,0.477 ± 0.003,0.755 ± 0.010,0.631 ± 0.001,0.477,0.7575,0.6336,19.69
 Melih Erdem KOÇOĞLU,Tüm öznitelikler (Referans),Temel,"k-NN (k=201, eşik=0.25 OOF)",0.477 ± 0.002,0.789 ± 0.003,0.612 ± 0.002,0.4848,0.796,0.6147,-
 Melih Erdem KOÇOĞLU,Tüm öznitelikler (Referans),Temel,"k-NN (k=201, eşik=0.50)",0.477 ± 0.002,0.073 ± 0.003,0.491 ± 0.003,0.4848,0.0844,0.4993,-
+Ali Zeynel SÖNMEZ,Tüm öznitelikler (77),Temel,LogisticRegression,0.433 ± 0.004,0.827 ± 0.010,0.578 ± 0.006,0.433,0.8253,0.5825,9.28
 Ahmet Baran VARDAR,Tüm öznitelikler (77),Temel,LogisticRegression,0.430 ± 0.004,0.843 ± 0.009,0.571 ± 0.004,0.4303,0.8472,0.5721,1.71
+Ali Zeynel SÖNMEZ,Gömülü (L1) (16),Temel,LogisticRegression,0.429 ± 0.003,0.840 ± 0.001,0.571 ± 0.003,0.4287,0.8404,0.5722,9.22
 Ahmet Baran VARDAR,RFE (Sarmalayıcı) (25),Temel,LogisticRegression,0.428 ± 0.004,0.836 ± 0.004,0.574 ± 0.002,0.4277,0.8378,0.5748,8.76
+Ali Zeynel SÖNMEZ,Gömülü (L1) (16),Temel,GaussianNB,0.399 ± 0.003,0.866 ± 0.010,0.554 ± 0.005,0.3963,0.8493,0.5582,7.25
+Ali Zeynel SÖNMEZ,Tüm öznitelikler (77),Temel,GaussianNB,0.364 ± 0.003,0.794 ± 0.019,0.555 ± 0.007,0.3668,0.7984,0.5533,3.24
 Ahmet Baran VARDAR,Tüm öznitelikler (77),Kukla,DummyClassifier (most_frequent),0.263 ± 0.000,0.000 ± 0.000,0.424 ± 0.000,0.2632,0.0,0.4242,0.85
+Ali Zeynel SÖNMEZ,Tüm öznitelikler (77),Kukla,DummyClassifier (most_frequent),0.263 ± 0.000,0.000 ± 0.000,0.424 ± 0.000,0.2632,0.0,0.4242,2.73
 Melih Erdem KOÇOĞLU,Tüm öznitelikler (Referans),Kukla,DummyClassifier (most_frequent),0.263 ± 0.000,0.000 ± 0.000,0.424 ± 0.000,0.2632,0.0,0.4242,-
