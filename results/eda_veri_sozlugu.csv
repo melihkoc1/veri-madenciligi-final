@@ -1,0 +1,31 @@
+sütun,tür,eksik %,benzersiz,modeldeki rol
+Severity,Hedef,0.0,4,hedef
+Start_Lat,Sayısal,0.0,106181,öznitelik
+Start_Lng,Sayısal,0.0,104382,öznitelik
+Temperature(F),Sayısal,2.21,569,öznitelik
+WindChill(F),Sayısal,47.08,455,dışarıda
+Humidity(%),Sayısal,2.31,99,öznitelik
+Pressure(in),Sayısal,1.82,803,öznitelik
+Visibility(mi),Sayısal,1.94,48,öznitelik
+WindSpeed(mph),Sayısal,12.37,92,öznitelik
+Precipitation(in),Sayısal,48.65,58,öznitelik
+Distance(mi),Sayısal,0.0,3898,sızıntı: dışarıda
+DelayFromTypicalTraffic(mins),Sayısal,0.0,1840,sızıntı: dışarıda
+DelayFromFreeFlowSpeed(mins),Sayısal,0.0,2547,sızıntı: dışarıda
+State,Kategorik,0.0,1,dışarıda
+County,Kategorik,0.0,58,öznitelik
+City,Kategorik,0.0,1014,dışarıda
+Street,Kategorik,0.0,8480,öznitelik türetildi
+ZipCode,Kategorik,0.08,29271,dışarıda
+Country,Kategorik,0.0,1,dışarıda
+LocalTimeZone,Kategorik,0.08,2,dışarıda
+WeatherStation_AirportCode,Kategorik,0.1,137,dışarıda
+WindDir,Kategorik,2.24,24,öznitelik
+Weather_Event,Kategorik,97.97,9,öznitelik türetildi
+Weather_Conditions,Kategorik,1.89,70,öznitelik
+Congestion_Speed,Kategorik,0.0,3,sızıntı: dışarıda
+StartTime,Zaman / metin / kimlik,0.08,292561,öznitelik türetildi
+EndTime,Zaman / metin / kimlik,0.08,308371,sızıntı: dışarıda
+WeatherTimeStamp,Zaman / metin / kimlik,1.53,150740,dışarıda
+Description,Zaman / metin / kimlik,0.0,241301,sızıntı: dışarıda
+ID,Zaman / metin / kimlik,0.0,346255,dışarıda

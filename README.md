@@ -15,17 +15,24 @@ FET445 Veri Madenciliği Final Projesi · Ekip **TrafiX**
 ## Depo yapısı
 
 ```
-src/common.py      Ortak veri hazırlığı: filtre, hedef, sabit test ayrımı, CV katmanları,
-                   ön işleme pipeline'ı ve ortak metrikler. Ekipteki herkes bunu kullanır.
-notebooks/         Numaralı notebook'lar (<AdSoyad>_<No>_TrafiX_FET445_<n>.ipynb)
-results/           Kaydedilen sonuç tabloları (.csv) ve şekiller (figures/)
-data/              Veri (depoya konmaz, aşağıdaki adımlarla indirilir)
+src/common.py          Ortak veri hazırlığı: filtre, hedef, sabit test ayrımı, CV katmanları,
+                       ön işleme pipeline'ı ve ortak metrikler. Ekipteki herkes bunu kullanır.
+src/eval_protocol.py   Değerlendirme Ölçütleri (Madde 3–7) için ortak protokol yardımcıları
+                       (OOF eşik seçimi, CV ort±ss, aşırı öğrenme farkı, süre ve rapor tablosu).
+notebooks/             Numaralı notebook'lar (<AdSoyad>_<No>_TrafiX_FET445_<n>.ipynb)
+results/               Kaydedilen sonuç tabloları (.csv) ve şekiller (figures/)
+docs/                  Final raporu taslağı (Word şablonu için yapılandırılmış içerik)
+data/                  Veri (depoya konmaz, aşağıdaki adımlarla indirilir)
 ```
 
 | Notebook | İçerik |
 |---|---|
 | `MelihErdemKocoglu_23040301064_TrafiX_FET445_1.ipynb` | Veri hazırlığı, hedef tanımı, sızıntı kontrolü, ortak ayrım |
 | `MelihErdemKocoglu_23040301064_TrafiX_FET445_2.ipynb` | k-NN: temel model, hiperparametre arama, öğrenme eğrisi, eşik seçimi, test, alt grup analizi |
+| `AliZeynelSonmez_23040301053_TrafiX_FET445_1.ipynb` | Keşifsel veri analizi: eksik/aykırı değerler, hedef eşiği, sızıntı ölçümü, hedefle ilişkiler ve etkileşimler |
+| `AliZeynelSonmez_23040301053_TrafiX_FET445_2.ipynb` | Lojistik regresyon: L1/L2, C ve sınıf ağırlığı araması, gömülü (L1) öznitelik seçimi, etkileşimli model, zaman testi, karşılaştırma modelleri, katsayı ve alt grup analizi |
+| `AhmetBaranVardar_23040301112_TrafiX_FET445_1.ipynb` | Ahmet Baran modelleme: RFE öznitelik seçimi + Dummy, Karar Ağacı, Lojistik Regresyon, Random Forest, HistGradientBoosting, OOF eşik, hata analizi ve Madde 6 tablosu |
+| `AhmetBaranVardar_23040301112_TrafiX_FET445_2.ipynb` | Ortak ekip değerlendirmesi: tüm üye sonuçlarını tek tabloda (Madde 7) birleştirme ve karşılaştırma grafikleri |
 
 ## Veriyi edinme
 
@@ -62,7 +69,13 @@ Notebook'ları sırayla çalıştırın (Jupyter'de *Run All* ya da komut satır
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace MelihErdemKocoglu_23040301064_TrafiX_FET445_1.ipynb
 jupyter nbconvert --to notebook --execute --inplace MelihErdemKocoglu_23040301064_TrafiX_FET445_2.ipynb
+jupyter nbconvert --to notebook --execute --inplace AliZeynelSonmez_23040301053_TrafiX_FET445_1.ipynb
+jupyter nbconvert --to notebook --execute --inplace AliZeynelSonmez_23040301053_TrafiX_FET445_2.ipynb
+jupyter nbconvert --to notebook --execute --inplace AhmetBaranVardar_23040301112_TrafiX_FET445_1.ipynb
+jupyter nbconvert --to notebook --execute --inplace AhmetBaranVardar_23040301112_TrafiX_FET445_2.ipynb
 ```
+
+**Google Colab:** Ali Zeynel'in notebook'ları tek başına da çalışır. Notebook'u Colab'a yükleyip *Tümünü çalıştır* demek yeterlidir; ilk hücre depoyu klonlar ve örnek veriyi Kaggle'dan (hesap gerekmeden) indirir.
 
 Tüm rastgelelik `RANDOM_STATE = 42` ile sabittir. k-NN notebook'u sıradan bir dizüstü bilgisayarda yaklaşık 15–30 dakika sürer.
 
