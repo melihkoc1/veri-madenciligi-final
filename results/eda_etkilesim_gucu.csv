@@ -1,0 +1,8 @@
+,toplamsal modelden ortalama mutlak sapma (yüzde puan)
+County × road_type,3.3995355094633686
+year × month,3.226476579314534
+County × year,2.689202635400264
+road_type × year,2.6308187363701636
+road_type × hour,1.4028998817238267
+road_type × is_weekend,0.6543689004382192
+is_weekend × hour,0.47723805837787586

@@ -69,13 +69,22 @@
 - Sızıntı kanıtları: `DelayFromTypicalTraffic` ve `Congestion_Speed` ile `Severity` ilişkisi
 - Eksik değer oranları, fiziksel aralık dışı aykırı değerlerin `NaN` yapılması ve korelasyon analizi
 
+**Ali Zeynel SÖNMEZ — EDA defteri (`AliZeynelSonmez_23040301053_TrafiX_FET445_1.ipynb`)**
+- **Eksik değerler (`05_ali_eksik_degerler.png`):** `Precipitation` ve `WindChill` 2016–2018'de ~%95 eksik, 2020 sonrası %10'un altında. Eksiklik rastgele değil, yıla bağlı. *Karar:* imputasyonda `add_indicator=True` kullanılır ve `WindChill` dışarıda bırakılır (`Temperature` ile ρ = 1,00).
+- **Hedef eşiği (`05_ali_hedef_esik.png`, `eda_esik_karsilastirma.csv`):** ≥1 eşiğinde ağır oranı %75,9, ≥2'de %26,3, ≥3'te %3,2. Medyan gecikme 1 / 1 / 3 / 6,9 dk. *Karar:* `Severity ≥ 2`; hem anlamlı bir gecikme farkı var hem de azınlık sınıfında yeterli örnek kalıyor.
+- **Sızıntı (`05_ali_sizinti.png`, `eda_sizinti_auc.csv`):** Tek değişkenli AUC: `Description` içindeki gecikme ifadesi 0,88, `DelayFromFreeFlowSpeed` 0,80, `Distance` 0,73. Olay başında bilinen özniteliklerin hepsi ≤ 0,55. *Karar:* olay sonrası oluşan sütunlar modele girmez.
+- **Zaman (`05_ali_gun_saat.png`, `05_ali_yil_ay.png`):** Ağır oranı gece (21–05) %35–50, gündüz %20–28. Yoğun saatte olay sayısı yüksek, ama ağır oranı düşük. Yıllık oran 2016'da %40'tan 2020'de %14'e iniyor, sonra yeniden yükseliyor. *Karar:* yıl öznitelikte kalır; zamana göre ayrılmış test ayrıca raporlanır.
+- **Konum ve yol (`05_ali_konum_yol.png`):** Interstate'te ağır oranı %41,5, yerel yolda %10. Kırsal ilçelerde %40,6, kentsel ilçelerde %26,0; ancak kırsal ilçeler verinin yalnızca %2,3'ü. *Karar:* alt grup analizi yol türü ve kentsel/kırsal kırılımıyla yapılır.
+- **Hava (`05_ali_hava_dagilimlari.png`, `05_ali_hava_etkisi.png`):** Hava değişkenlerinin hedefle ilişkisi zayıf. 25 inHg'nin altındaki 3.152 basınç değeri dağlık ilçelerden geliyor; bunlar hata değil, yükseltinin etkisi.
+- **Karşılıklı bilgi ve etkileşim (`05_ali_mi_korelasyon.png`, `05_ali_etkilesim.png`):** Karşılıklı bilgisi en yüksek öznitelikler konum ve yol türü, ama hedefle Spearman ilişkileri ≈ 0, yani ilişki doğrusal değil. Toplanabilirlikten en çok sapan çiftler ilçe × yol (3,4 puan), yıl × ay ve yol × yıl. *Karar:* lojistik regresyona bu etkileşimler açıkça eklenir (§7).
+
 ---
 
 ## 5. Veri Hazırlığı ve Öznitelik Seçimi *(Ölçütler Madde 3)* `[şablonla doğrula]`
 - **Ortak prosedür (`src/common.py`):** Döngüsel zaman dönüşümleri, `road_type`, `is_weekend`, `is_rush_hour`, `has_weather_event`, fiziksel aralık temizliği, Pipeline içi medyan imputasyon (`add_indicator=True`), `"Unknown"` ile kategorik doldurma ve `OneHotEncoder(max_categories=16)`.
 - **Bireysel Öznitelik Seçim Yolları:**
   - **Melih Erdem KOÇOĞLU:** Tüm öznitelikler (ortak referans) / [ekleyeceği seçim tekniği]
-  - **Ali Zeynel SÖNMEZ:** [Filtre / Gömülü L1 vb. tekniği]
+  - **Ali Zeynel SÖNMEZ:** **Gömülü yöntem — L1 cezalı lojistik regresyon (`SelectFromModel`, `|katsayı| ≥ 0,001`).** Seçicinin `C` değeri {0,0005; 0,001; 0,003; 0,01} arasından ÇD ile ve bir standart sapma kuralıyla seçilmiştir: `C = 0,001`, katman başına ortalama 14,4 öznitelik, bunların 12'si 5 katmanın hepsinde. Tüm eğitim kümesinde 16 öznitelik kalır. Elenenler çoğunlukla hava ölçümleri ve seyrek kategorilerdir. Seçim her katmanda `Pipeline` içinde yeniden yapılır (`06_ali_l1_secilen.png`, `results/lr_l1_secim.csv`). Etkisi: lojistik regresyonda başarı değişmez (ÇD PR-AUC 0,433 → 0,429), Naive Bayes iyileşir (0,364 → 0,399), Extra Trees kötüleşir (0,525 → 0,503).
   - **Ahmet Baran VARDAR:** **Sarmalayıcı Yöntem — Karar Ağacı Tabanlı RFE (`n_features_to_select=25, step=15`)** + Tüm öznitelikler referansı. Seçim her CV katmanının içinde `Pipeline` içinde uygulanmıştır. Seçilen öznitelikler ve gerekçesi (`03_ahmet_rfe_secilen_oznitelikler.png`).
 
 ---
@@ -84,7 +93,8 @@
 - **Kukla model:** `DummyClassifier(most_frequent)`; her modelin geçmesi gereken alt sınır.
 - **k-NN (Melih Erdem KOÇOĞLU):** benzer zaman, konum ve hava koşullarındaki olayların benzer ciddiyette olduğunu varsayar.
 - **Karar ağacı (Ahmet Baran VARDAR):** doğrusal olmayan ilişkileri ve etkileşimleri yakalar, okunabilir kurallar üretir.
-- **Lojistik regresyon:** yorumlanabilir doğrusal karşılaştırma modeli.
+- **Lojistik regresyon (Ali Zeynel SÖNMEZ; Ahmet Baran VARDAR'da karşılaştırma modeli):** her özniteliğin ağır olma odds'una çarpımsal etkisini veren yorumlanabilir doğrusal model. Ali, sade modele ek olarak EDA'da bulunan etkileşimleri (ilçe × yol, yol × saat, yol × yıl), kategorik zamanı ve konum spline'larını ekleyen **etkileşimli lojistik regresyonu** da kurmuştur.
+- **Karşılaştırma modelleri (Ali Zeynel SÖNMEZ):** `ExtraTreesClassifier` (rastgele bölünmeli ağaç topluluğu), yumuşak oylamalı `VotingClassifier` (LR + karar ağacı) ve `GaussianNB`.
 - **Rastgele orman ve HistGradientBoosting (Ahmet Baran VARDAR):** topluluk modelleri; sırasıyla çok sayıda ağacın ortalamasını alır ve ağaçları ardışık olarak hatayı azaltacak biçimde ekler.
 
 ---
@@ -97,6 +107,14 @@
 - **Rastgele orman:** 80 ağaç, `max_depth` {12, 18}, `min_samples_leaf` {50, 150}; rastgele arama, 3 deneme.
 - **HistGradientBoosting:** 100 iterasyon, `max_depth` {6, 10}, `learning_rate` {0.05, 0.1}, `min_samples_leaf` {50, 150}; rastgele arama, 4 deneme.
 - Seçilen hiperparametreler: `results/ahmet_modeller_ozet.csv`.
+
+*(Ali Zeynel SÖNMEZ'in modelleri — `AliZeynelSonmez_23040301053_TrafiX_FET445_2.ipynb`)*
+- **Lojistik regresyon:** ceza {L1, L2} × `C` {0,001; 0,01; 0,1; 1} × `class_weight` {None, balanced}; 16 aday, tam ızgara arama (`06_ali_lr_grid.png`, `results/lr_grid.csv`). Seçilen: **L2, `C = 0,01`, sınıf ağırlığı yok** (ÇD PR-AUC 0,433 ± 0,003). Bütün adaylar 0,429–0,433 bandındadır; sorun aşırı uyum değil yetersiz uyumdur. `balanced` PR-AUC'yi artırmamış, yalnızca olasılıkları yukarı kaydırmıştır; karar eşiği zaten OOF ile seçildiği için gerekli değildir.
+- **Etkileşimli lojistik regresyon:** adım adım eklenen terimler ÇD PR-AUC'yi 0,433'ten 0,477'ye çıkarmıştır. En büyük katkılar kategorik zaman (+0,020) ve ilçe × yol (+0,011) terimlerinden gelir. Seçilen `C` değeri {0,03; 0,1; 0,3; 1; 3} arasından 1'dir; model 539 sütunludur (`06_ali_lr_adimlar.png`, `results/lr_zenginlestirme_adimlari.csv`).
+- **Extra Trees:** 60 ağaç, `class_weight = balanced_subsample`; `max_depth` {18, 30}, `max_features` {sqrt, 0,3}, `min_samples_leaf` {5, 20}. Süre nedeniyle arama 60 bin satırlık alt örneklemde yapılmıştır. Seçilen: `max_depth = 18`, `max_features = 0,3`, `min_samples_leaf = 5`.
+- **Oylama:** LR (seçilen ayar) + karar ağacı (`max_depth = 14`, `min_samples_leaf = 300`), olasılık ortalaması.
+- **Zaman testi:** ≤2020 ile eğitilip 2021–2022 tahmin edildiğinde PR-AUC sade modelde 0,402'den 0,393'e, etkileşimli modelde 0,446'dan 0,413'e düşer. Modeller 2021–2022'deki ağır oranını düşük tahmin eder (ortalama olasılık 0,13–0,16, gerçek oran 0,265) (`results/lr_zaman_testi.csv`).
+- Seçilen hiperparametreler ve tüm ölçütler: `results/ali_modeller_ozet.csv`.
 
 ---
 
@@ -116,22 +134,33 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | HistGradientBoostingClassifier | 0.540 ± 0.004 | 0.751 ± 0.011 | 0.673 ± 0.003 | 0.5413 | 0.7589 | 0.6736 | 2.42 |
 | Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Topluluk | HistGradientBoostingClassifier | 0.539 ± 0.005 | 0.749 ± 0.011 | 0.674 ± 0.003 | 0.54 | 0.7552 | 0.6748 | 9.01 |
+| Ali Zeynel SÖNMEZ | Tüm öznitelikler (77) | Topluluk | ExtraTreesClassifier | 0.525 ± 0.002 | 0.752 ± 0.009 | 0.659 ± 0.005 | 0.527 | 0.766 | 0.6618 | 99.42 |
 | Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Topluluk | RandomForestClassifier | 0.523 ± 0.002 | 0.751 ± 0.022 | 0.657 ± 0.005 | 0.5251 | 0.7447 | 0.6645 | 19.25 |
 | Ahmet Baran VARDAR | Tüm öznitelikler (77) | Temel | DecisionTreeClassifier | 0.506 ± 0.006 | 0.773 ± 0.013 | 0.645 ± 0.005 | 0.5061 | 0.7759 | 0.648 | 3.18 |
 | Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Temel | DecisionTreeClassifier | 0.506 ± 0.006 | 0.766 ± 0.018 | 0.647 ± 0.005 | 0.507 | 0.766 | 0.6509 | 9.66 |
+| Ali Zeynel SÖNMEZ | Gömülü (L1) (16) | Topluluk | ExtraTreesClassifier | 0.503 ± 0.003 | 0.758 ± 0.027 | 0.643 ± 0.007 | 0.5033 | 0.7898 | 0.64 | 27.24 |
 | Ahmet Baran VARDAR | Tüm öznitelikler (77) | Topluluk | RandomForestClassifier | 0.499 ± 0.002 | 0.766 ± 0.005 | 0.639 ± 0.003 | 0.5031 | 0.772 | 0.6433 | 13.41 |
+| Ali Zeynel SÖNMEZ | Tüm öznitelikler (77) | Topluluk | VotingClassifier (LR + karar ağacı) | 0.496 ± 0.005 | 0.779 ± 0.004 | 0.634 ± 0.002 | 0.4991 | 0.78 | 0.6375 | 15.1 |
+| Ali Zeynel SÖNMEZ | Gömülü (L1) (16) | Topluluk | VotingClassifier (LR + karar ağacı) | 0.493 ± 0.005 | 0.772 ± 0.014 | 0.635 ± 0.003 | 0.4957 | 0.7635 | 0.6428 | 11.66 |
+| Ali Zeynel SÖNMEZ | Etkileşim + spline (539) | Temel | LogisticRegression | 0.477 ± 0.003 | 0.755 ± 0.010 | 0.631 ± 0.001 | 0.477 | 0.7575 | 0.6336 | 19.69 |
 | Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Temel | k-NN (k=201, eşik=0.25 OOF) | 0.477 ± 0.002 | 0.789 ± 0.003 | 0.612 ± 0.002 | 0.4848 | 0.796 | 0.6147 | - |
 | Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Temel | k-NN (k=201, eşik=0.50) | 0.477 ± 0.002 | 0.073 ± 0.003 | 0.491 ± 0.003 | 0.4848 | 0.0844 | 0.4993 | - |
+| Ali Zeynel SÖNMEZ | Tüm öznitelikler (77) | Temel | LogisticRegression | 0.433 ± 0.004 | 0.827 ± 0.010 | 0.578 ± 0.006 | 0.433 | 0.8253 | 0.5825 | 9.28 |
 | Ahmet Baran VARDAR | Tüm öznitelikler (77) | Temel | LogisticRegression | 0.430 ± 0.004 | 0.843 ± 0.009 | 0.571 ± 0.004 | 0.4303 | 0.8472 | 0.5721 | 1.71 |
+| Ali Zeynel SÖNMEZ | Gömülü (L1) (16) | Temel | LogisticRegression | 0.429 ± 0.003 | 0.840 ± 0.001 | 0.571 ± 0.003 | 0.4287 | 0.8404 | 0.5722 | 9.22 |
 | Ahmet Baran VARDAR | RFE (Sarmalayıcı) (25) | Temel | LogisticRegression | 0.428 ± 0.004 | 0.836 ± 0.004 | 0.574 ± 0.002 | 0.4277 | 0.8378 | 0.5748 | 8.76 |
+| Ali Zeynel SÖNMEZ | Gömülü (L1) (16) | Temel | GaussianNB | 0.399 ± 0.003 | 0.866 ± 0.010 | 0.554 ± 0.005 | 0.3963 | 0.8493 | 0.5582 | 7.25 |
+| Ali Zeynel SÖNMEZ | Tüm öznitelikler (77) | Temel | GaussianNB | 0.364 ± 0.003 | 0.794 ± 0.019 | 0.555 ± 0.007 | 0.3668 | 0.7984 | 0.5533 | 3.24 |
 | Ahmet Baran VARDAR | Tüm öznitelikler (77) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2632 | 0.0 | 0.4242 | 0.85 |
+| Ali Zeynel SÖNMEZ | Tüm öznitelikler (77) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2632 | 0.0 | 0.4242 | 2.73 |
 | Melih Erdem KOÇOĞLU | Tüm öznitelikler (Referans) | Kukla | DummyClassifier (most_frequent) | 0.263 ± 0.000 | 0.000 ± 0.000 | 0.424 ± 0.000 | 0.2632 | 0.0 | 0.4242 | - |
-*(Ali Zeynel SÖNMEZ sonuçları `results/ali*.csv` eklendiğinde `AhmetBaranVardar_23040301112_TrafiX_FET445_2.ipynb` çalıştırılarak bu tabloya otomatik eklenecektir.)*
+*(Tablo `AhmetBaranVardar_23040301112_TrafiX_FET445_2.ipynb` çalıştırılarak `results/*ozet*.csv` dosyalarından üretilmiştir; Ali Zeynel SÖNMEZ'in satırları dahil.)*
 
 - **Genel olarak en iyi kombinasyon ve nedeni:** ÇD PR-AUC'ye göre en iyi kombinasyon, tüm özniteliklerle **HistGradientBoostingClassifier**'dır (ÇD `PR-AUC = 0.540 ± 0.004`, Test `PR-AUC = 0.5413`, `Recall = 0.7589`, `Macro-F1 = 0.6736`). RFE-25 sürümü pratikte eşdeğerdir (ÇD `0.539 ± 0.005`). `LogisticRegression`'ın (Test `PR-AUC = 0.4303`) belirgin biçimde geride kalması, zaman, konum ve yol türünün hedefle ilişkisinin doğrusal olmadığına işaret eder.
 
 ### Yorumlama ve Hata Analizi
 - **En iyi modelin öznitelik önemleri:** `03_ahmet_en_iyi_model_hata_ve_onem.png` (permütasyon önemi ve karar ağacı kuralları).
+- **Lojistik regresyon katsayıları (Ali Zeynel SÖNMEZ, `06_ali_lr_katsayilar.png`, `results/lr_katsayilar.csv`):** Diğer her şey sabitken yerel yolda başlayan sıkışıklığın ağır olma odds'u ×0,29, Interstate'te ×1,65; yoğun saatte ×0,89, hava olayı varken ×1,16. En büyük 20 katsayının hepsinde işaret 5 katmanda aynıdır. Etkileşimli model, sade modelin yerel yol recall'ünü 0,002'den 0,19'a çıkarmıştır.
 - **Tipik hatalar ve alt grup analizi:**
   - **İlçe grubu:** `Los Angeles` kayıtlarında `PR-AUC = 0.552`, `Recall = 0.801`, `Macro-F1 = 0.690`; diğer ilçelerde `PR-AUC = 0.534`, `Recall = 0.733`, `Macro-F1 = 0.662` elde edilmiştir.
   - **Yol türü (`road_type`):** `Interstate` otoyollarında `PR-AUC = 0.585` ve `Recall = 0.913` iken `Local` yollarda `PR-AUC = 0.388` ve `Recall = 0.263` düzeyinde kalmıştır; model yerel yollardaki ağır sıkışıklıkların çoğunu kaçırmaktadır.
@@ -139,6 +168,7 @@
 - **İşe yaramayan denemeler:**
   - Varsayılan `0.50` karar eşiğinin kullanılması (`k-NN`'de `Recall = 0.084`, `Macro-F1 = 0.499`), sınıf dengesizliği nedeniyle ağır olayların çoğunu kaçırmıştır; OOF eşik seçimi bunu çözmüştür.
   - Doğrusal `LogisticRegression` (`Test PR-AUC = 0.4303`), konumsal ve yol-türü etkileşimlerini modelleyemediği için tekil `DecisionTreeClassifier`'ın (`0.5061`) dahi gerisinde kalmıştır.
+  - **Ali Zeynel SÖNMEZ:** L1/L2 ve `C` ayarı sade lojistik regresyonu değiştirmemiştir (16 adayın hepsi 0,429–0,433). `balanced` sınıf ağırlığı PR-AUC'ye katkı vermemiştir. LR + karar ağacı oylaması (0,496) tek başına karar ağacını (0,506) geçememiştir. L1 ile seçilen 16 öznitelik Extra Trees'i kötüleştirmiştir (0,525 → 0,503), çünkü doğrusal bir seçim ölçütü ağaçların etkileşimlerde kullandığı sütunları elemektedir. Etkileşimli lojistik regresyon bile yerel yollarda ağır olayların yalnızca %19'unu yakalayabilmiştir (`results/lr_alt_grup.csv`).
   - `RandomForestClassifier` tüm 77 one-hot öznitelikle (`Test PR-AUC = 0.5031`) seyrek/düşük bilgi taşıyan sütunlardan etkilenmiş; `RFE-25` ile boyut indirgendiğinde `0.5251`'e yükselmiştir.
 
 ---
