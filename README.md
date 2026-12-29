@@ -27,7 +27,7 @@ src/eval_protocol.py   Değerlendirme Ölçütleri (Madde 3–7) için ortak pro
                        (OOF eşik seçimi, CV ort±ss, aşırı öğrenme farkı, süre ve rapor tablosu).
 notebooks/             Numaralı notebook'lar (<AdSoyad>_<No>_TrafiX_FET445_<n>.ipynb)
 results/               Kaydedilen sonuç tabloları (.csv) ve şekiller (figures/)
-docs/                  Final raporu taslağı (Word şablonu için yapılandırılmış içerik)
+docs/                  Final raporu (.pdf) ve proje önerisi (.pdf)
 sunum/                 Sunum videosu (.mp4) ve PowerPoint sunumu (.pptx)
 data/                  Veri (depoya konmaz, aşağıdaki adımlarla indirilir)
 ```
