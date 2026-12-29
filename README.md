@@ -20,8 +20,8 @@ FET445 Veri Madenciliği Final Projesi · Ekip **TrafiX**
 ## Sunum
 
 - **Sunum videosu (YouTube):** <https://youtu.be/6PR3M-aNXwE>
-- **Video dosyası:** [`sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.mp4`](sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.mp4) (9 dk 19 sn)
-- **PowerPoint sunumu:** [`sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.pptx`](sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.pptx) (konuşma metni slayt notlarında)
+- **Video dosyası:** [`sunum/MelihErdemKocoglu_23040301064_AliZeynelSonmez_23040301053_AhmetBaranVardar_23040301112_TrafiX_FET445_Presentation.mp4`](sunum/MelihErdemKocoglu_23040301064_AliZeynelSonmez_23040301053_AhmetBaranVardar_23040301112_TrafiX_FET445_Presentation.mp4) (9 dk 19 sn)
+- **PowerPoint sunumu:** [`sunum/MelihErdemKocoglu_23040301064_AliZeynelSonmez_23040301053_AhmetBaranVardar_23040301112_TrafiX_FET445_Presentation.pptx`](sunum/MelihErdemKocoglu_23040301064_AliZeynelSonmez_23040301053_AhmetBaranVardar_23040301112_TrafiX_FET445_Presentation.pptx) (konuşma metni slayt notlarında)
 
 ## Depo yapısı
 
