@@ -5,12 +5,17 @@ FET445 Veri Madenciliği Final Projesi · Ekip **TrafiX**
 | Üye | Öğrenci no | Sorumluluk |
 |---|---|---|
 | Melih Erdem KOÇOĞLU | 23040301064 | Ortak veri hazırlığı ve pipeline, k-NN |
-| Ali Zeynel SÖNMEZ | 23040301053 | EDA, lojistik regresyon |
+| Ali Zeynel SÖNMEZ | 23040301053 | EDA, lojistik regresyon, sunum |
 | Ahmet Baran VARDAR | 23040301112 | Karar ağacı, ortak değerlendirme ve raporlama |
 
 **Araştırma sorusu:** Bir trafik sıkışıklığı başladığı anda, yalnızca o anda bilinen zaman, konum ve hava durumu bilgileriyle bu sıkışıklığın *ağır* (Severity ≥ 2) olup olmayacağını tahmin edebilir miyiz?
 
 **Rota:** Sınıflandırma — k-NN, lojistik regresyon ve karar ağacı aynı veri ayrımı, aynı CV katmanları ve aynı ön işleme ile karşılaştırılır; her modelin yanında çoğunluk sınıfı temel modeli raporlanır.
+
+## Rapor
+
+- **Final raporu:** [`docs/MelihErdemKocoglu_23040301064_AliZeynelSonmez_23040301053_AhmetBaranVardar_23040301112_TrafiX_FET445_ProjectReport.pdf`](docs/MelihErdemKocoglu_23040301064_AliZeynelSonmez_23040301053_AhmetBaranVardar_23040301112_TrafiX_FET445_ProjectReport.pdf)
+- **Proje önerisi:** [`docs/AhmetBaranVARDAR_23040301112_TrafiX_FET445_ProjectOutline.pdf`](docs/AhmetBaranVARDAR_23040301112_TrafiX_FET445_ProjectOutline.pdf)
 
 ## Sunum
 
@@ -27,7 +32,7 @@ src/eval_protocol.py   Değerlendirme Ölçütleri (Madde 3–7) için ortak pro
                        (OOF eşik seçimi, CV ort±ss, aşırı öğrenme farkı, süre ve rapor tablosu).
 notebooks/             Numaralı notebook'lar (<AdSoyad>_<No>_TrafiX_FET445_<n>.ipynb)
 results/               Kaydedilen sonuç tabloları (.csv) ve şekiller (figures/)
-docs/                  Final raporu taslağı (Word şablonu için yapılandırılmış içerik)
+docs/                  Final raporu (.pdf) ve proje önerisi (.pdf)
 sunum/                 Sunum videosu (.mp4) ve PowerPoint sunumu (.pptx)
 data/                  Veri (depoya konmaz, aşağıdaki adımlarla indirilir)
 ```
