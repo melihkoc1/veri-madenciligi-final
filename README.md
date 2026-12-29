@@ -12,6 +12,12 @@ FET445 Veri Madenciliği Final Projesi · Ekip **TrafiX**
 
 **Rota:** Sınıflandırma — k-NN, lojistik regresyon ve karar ağacı aynı veri ayrımı, aynı CV katmanları ve aynı ön işleme ile karşılaştırılır; her modelin yanında çoğunluk sınıfı temel modeli raporlanır.
 
+## Sunum
+
+- **Sunum videosu (YouTube):** <https://youtu.be/6PR3M-aNXwE>
+- **Video dosyası:** [`sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.mp4`](sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.mp4) (9 dk 19 sn)
+- **PowerPoint sunumu:** [`sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.pptx`](sunum/AliZeynelSonmez_23040301053_TrafiX_FET445_Presentation.pptx) (konuşma metni slayt notlarında)
+
 ## Depo yapısı
 
 ```
@@ -22,6 +28,7 @@ src/eval_protocol.py   Değerlendirme Ölçütleri (Madde 3–7) için ortak pro
 notebooks/             Numaralı notebook'lar (<AdSoyad>_<No>_TrafiX_FET445_<n>.ipynb)
 results/               Kaydedilen sonuç tabloları (.csv) ve şekiller (figures/)
 docs/                  Final raporu taslağı (Word şablonu için yapılandırılmış içerik)
+sunum/                 Sunum videosu (.mp4) ve PowerPoint sunumu (.pptx)
 data/                  Veri (depoya konmaz, aşağıdaki adımlarla indirilir)
 ```
 
